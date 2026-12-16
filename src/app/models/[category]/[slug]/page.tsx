@@ -18,6 +18,85 @@ import {
   getModelBySlug,
 } from "@/lib/vault";
 import { MarkdownView } from "@/components/markdown/MarkdownView";
+import { ModelSourceCopy } from "@/components/hub/ModelSourceCopy";
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Normalizes the leading H1 to "离线部署指南" / "离线部署说明" and strips
+ * redundant `officialUrl` entries from the opening blockquote for web display,
+ * while leaving source markdown files untouched for GitHub readers.
+ */
+function prepareModelBodyForWeb(body: string, officialUrl: string): string {
+  const normalizedHeading = body.replace(
+    /^#\s+.*?(离线部署(?:指南|说明))\s*(?:\r?\n)+/,
+    "# $1\n\n"
+  );
+
+  if (!officialUrl) return normalizedHeading.trimStart();
+
+  const match = normalizedHeading.match(
+    /^(# 离线部署(?:指南|说明)\s*\r?\n+)((?:>[^\r\n]*(?:\r?\n|$))+)/
+  );
+  if (!match) return normalizedHeading;
+
+  const [, headingPrefix, quoteBlock] = match;
+  const restBody = normalizedHeading.slice(match[0].length);
+  const escapedUrl = escapeRegExp(officialUrl);
+  const bulletUrlRe = new RegExp(
+    `^>\\s*-\\s+.*(?:\\]\\(${escapedUrl}\\)|${escapedUrl}(?=$|\\s))`
+  );
+  const singleSourceRe = new RegExp(
+    `^>\\s*\\*\\*官方下载源\\*\\*\\s*[：:]\\s*(?:\\[[^\\]]*\\]\\(${escapedUrl}\\)|${escapedUrl})\\s*(.*)$`
+  );
+  const bulletHeaderRe = /^>\s*\*\*官方下载源\*\*\s*[：:]\s*$/;
+
+  const lines = quoteBlock.trimEnd().split(/\r?\n/);
+  const cleanedLines: string[] = [];
+  let hasBulletHeader = false;
+
+  for (const rawLine of lines) {
+    if (bulletUrlRe.test(rawLine)) {
+      continue;
+    }
+
+    const singleMatch = rawLine.match(singleSourceRe);
+    if (singleMatch) {
+      const trailing = singleMatch[1].trim();
+      if (!trailing) continue;
+      const unwrapped = trailing.replace(/^（([\s\S]+)）$/, "$1").trim();
+      cleanedLines.push(`> ${unwrapped}`);
+      continue;
+    }
+
+    if (bulletHeaderRe.test(rawLine)) {
+      hasBulletHeader = true;
+    }
+    cleanedLines.push(rawLine);
+  }
+
+  const finalLines: string[] = [];
+  for (let i = 0; i < cleanedLines.length; i++) {
+    const line = cleanedLines[i];
+    if (hasBulletHeader && bulletHeaderRe.test(line)) {
+      const hasRemainingBullets = cleanedLines
+        .slice(i + 1)
+        .some((l) => /^>\s*-\s+/.test(l));
+      if (!hasRemainingBullets) continue;
+      finalLines.push("> **配套及关联官方源**：");
+      continue;
+    }
+    finalLines.push(line);
+  }
+
+  const trimmedRest = restBody.replace(/^(?:\r?\n)+/, "");
+  if (finalLines.length === 0) {
+    return `${headingPrefix}${trimmedRest}`;
+  }
+  return `${headingPrefix}${finalLines.join("\n")}\n\n${trimmedRest}`;
+}
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -143,7 +222,10 @@ export default async function ModelDetailPage({
       <div className="max-w-[1280px] mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Deployment Guide Body */}
         <article className="lg:col-span-8 min-w-0">
-          <MarkdownView content={model.body} currentCategory={model.category} />
+          <MarkdownView
+            content={prepareModelBodyForWeb(model.body, model.officialUrl)}
+            currentCategory={model.category}
+          />
         </article>
 
         {/* Right Metadata & Companion Sidebar */}
@@ -197,34 +279,12 @@ export default async function ModelDetailPage({
               </div>
             </dl>
 
-            {/* Official URLs List */}
-            <div className="pt-3 border-t border-[#f3f4f6] space-y-2">
-              <div className="text-[12px] font-semibold text-[#6a7282]">
-                唯一官方原始源
-              </div>
-              <a
-                href={model.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded-[7px] bg-[#f9fafb] border border-[#e5e7eb] font-mono-repo text-[12px] text-[#155dfc] hover:border-[#99a1af] break-all"
-              >
-                <span>{model.officialUrl}</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              </a>
-
-              {model.extraUrls.map((u) => (
-                <a
-                  key={u}
-                  href={u}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-[7px] bg-[#f9fafb] border border-[#e5e7eb] font-mono-repo text-[12px] text-[#364153] hover:text-[#155dfc] hover:border-[#99a1af] break-all"
-                >
-                  <span>{u}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                </a>
-              ))}
-            </div>
+            {/* Compact Copyable Official Sources & Extra URLs */}
+            <ModelSourceCopy
+              repo={model.repo}
+              officialUrl={model.officialUrl}
+              extraUrls={model.extraUrls}
+            />
           </div>
 
           {/* Related Models in Same Modality */}

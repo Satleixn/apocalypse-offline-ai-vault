@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
 import Link from "next/link";
-import { ExternalLink, HardDrive, ShieldAlert } from "lucide-react";
+import { ExternalLink, ShieldAlert } from "lucide-react";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -42,14 +42,42 @@ export default function RootLayout({
             <div className="flex items-center gap-6 min-w-0">
               <Link
                 href="/"
-                className="flex items-center gap-2.5 text-[#101828] font-bold text-[17px] tracking-tight shrink-0 pressable"
+                className="flex items-center gap-2.5 text-[#101828] shrink-0 pressable"
               >
-                <span className="w-7 h-7 rounded-[7px] bg-[#0b0f19] text-white flex items-center justify-center shadow-xs">
-                  <HardDrive className="w-4 h-4 text-[#5ee9b5]" />
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-[8px] bg-[#0b0f19] border border-[#232730] flex items-center justify-center shrink-0 shadow-xs"
+                >
+                  <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                    <path
+                      d="M7.5 6.5H24.5L27.5 11.5V23.5C27.5 24.6 26.6 25.5 25.5 25.5H6.5C5.4 25.5 4.5 24.6 4.5 23.5V11.5L7.5 6.5Z"
+                      stroke="#5ee9b5"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M11 20.5L15.2 10.5L19.4 20.5M12.5 17.5H17.9"
+                      stroke="#ffffff"
+                      strokeWidth="2.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx="22.8" cy="14" r="1.7" fill="#5ee9b5" />
+                    <circle cx="22.8" cy="19.5" r="1.7" fill="#ffd230" />
+                  </svg>
                 </span>
-                <span>Offline AI Vault</span>
-                <span className="badge-hf-pro text-[#0b0f19] font-mono-repo text-[11px] font-bold px-1.5 py-0.5 rounded-[5px] border border-[#e5e7eb] leading-none">
-                  HUB
+                <span className="flex flex-col leading-none">
+                  <span className="font-mono-repo text-[10px] font-bold tracking-[0.14em] text-[#6a7282] uppercase mb-0.5">
+                    Apocalypse
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="text-[#101828] font-bold text-[16px] tracking-tight leading-none whitespace-nowrap">
+                      Offline AI Vault
+                    </span>
+                    <span className="badge-hf-pro text-[#0b0f19] font-mono-repo text-[10.5px] font-bold px-1.5 py-0.5 rounded-[5px] border border-[#e5e7eb] leading-none">
+                      HUB
+                    </span>
+                  </span>
                 </span>
               </Link>
 
