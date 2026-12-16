@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Apocalypse Offline AI Vault Banner">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e2939" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <linearGradient id="nightBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#101828"/>
+    </linearGradient>
+    <linearGradient id="accentPill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fda5d5"/>
+      <stop offset="50%" stop-color="#5ee9b5"/>
+      <stop offset="100%" stop-color="#ffd230"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="4" y="4" width="1192" height="312" rx="24" fill="url(#nightBg)" stroke="#232730" stroke-width="2"/>
+  <rect x="4" y="4" width="1192" height="312" rx="24" fill="url(#grid)"/>
+
+  <!-- Left column: Eyebrow & Headline -->
+  <rect x="56" y="46" width="238" height="28" rx="14" fill="#1e2939" stroke="#364153" stroke-width="1"/>
+  <circle cx="74" cy="60" r="4.5" fill="#5ee9b5"/>
+  <text x="88" y="65" fill="#e5e7eb" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.6">AIR-GAPPED MODEL HUB · 2026</text>
+
+  <text x="56" y="126" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">末日离线 AI 模型索引与部署手册</text>
+  <text x="56" y="164" fill="#a9adb5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="500">Apocalypse Offline AI Vault — Official Index &amp; Air-Gapped Guides</text>
+
+  <text x="56" y="206" fill="#d1d5dc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15">收录 49 款全模态开源模型与 10 款离线推理引擎 · 纯官方源直链 · 紧凑无废话三平台断网实操指南</text>
+
+  <!-- Stat chips -->
+  <g transform="translate(56, 236)">
+    <rect x="0" y="0" width="132" height="36" rx="8" fill="#171e2e" stroke="#2d3748"/>
+    <text x="16" y="23" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">49</text>
+    <text x="42" y="23" fill="#99a1af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">开源模型索引</text>
+
+    <rect x="144" y="0" width="146" height="36" rx="8" fill="#171e2e" stroke="#2d3748"/>
+    <text x="160" y="23" fill="#5ee9b5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">4</text>
+    <text x="176" y="23" fill="#99a1af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">大模态全覆盖</text>
+
+    <rect x="302" y="0" width="168" height="36" rx="8" fill="#171e2e" stroke="#2d3748"/>
+    <text x="318" y="23" fill="#ffd230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">100%</text>
+    <text x="364" y="23" fill="#99a1af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">官方仓库直链</text>
+
+    <rect x="482" y="0" width="160" height="36" rx="8" fill="#171e2e" stroke="#2d3748"/>
+    <text x="498" y="23" fill="#fda5d5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">0 B</text>
+    <text x="530" y="23" fill="#99a1af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">权重托管 (纯指南)</text>
+  </g>
+
+  <!-- Right column: Terminal / Hub Preview Mock -->
+  <g transform="translate(760, 44)">
+    <rect x="0" y="0" width="388" height="232" rx="14" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="0" y="0" width="388" height="36" rx="14" fill="#f9fafb"/>
+    <rect x="0" y="24" width="388" height="12" fill="#f9fafb"/>
+    <line x1="0" y1="36" x2="388" y2="36" stroke="#e5e7eb" stroke-width="1"/>
+    <circle cx="18" cy="18" r="5" fill="#e5e7eb"/>
+    <circle cx="34" cy="18" r="5" fill="#e5e7eb"/>
+    <circle cx="50" cy="18" r="5" fill="#e5e7eb"/>
+    <text x="72" y="22" fill="#4a5565" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">HF_HUB_OFFLINE=1 · Quick Launch</text>
+    <rect x="328" y="9" width="46" height="18" rx="5" fill="url(#accentPill)"/>
+    <text x="338" y="22" fill="#0b0f19" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="800">HUB</text>
+
+    <!-- Mock repo rows inside white card -->
+    <g transform="translate(14, 48)">
+      <rect x="0" y="0" width="360" height="48" rx="8" fill="#ffffff" stroke="#edeef1"/>
+      <text x="12" y="20" fill="#101828" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">OpenUncensored/Qwen4-35B-A3B-GGUF</text>
+      <text x="12" y="38" fill="#6a7282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">MoE · 16-24GB VRAM · MTP + Vision</text>
+      <rect x="292" y="14" width="56" height="20" rx="10" fill="#d0fae5"/>
+      <text x="303" y="28" fill="#007a55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">READY</text>
+
+      <rect x="0" y="58" width="360" height="48" rx="8" fill="#ffffff" stroke="#edeef1"/>
+      <text x="12" y="78" fill="#101828" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Comfy-Org/Wan-2.2</text>
+      <text x="12" y="96" fill="#6a7282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">Video · 5B &amp; 14B MoE · 4-Step LoRA</text>
+      <rect x="292" y="72" width="56" height="20" rx="10" fill="#d0fae5"/>
+      <text x="303" y="86" fill="#007a55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">READY</text>
+
+      <rect x="0" y="116" width="360" height="48" rx="8" fill="#f9fafb" stroke="#edeef1"/>
+      <text x="12" y="136" fill="#101828" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">$ llama-server -m model.gguf -ngl 99</text>
+      <text x="12" y="154" fill="#155dfc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Listening on http://127.0.0.1:8080 (offline)</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  /* Hugging Face DESIGN.md Pro Semantic Palette */
+  --hf-canvas: #ffffff;
+  --hf-surface-soft: #f9fafb;
+  --hf-hairline-soft: #f3f4f6;
+  --hf-hairline: #e5e7eb;
+  --hf-hairline-grid: #edeef1;
+  --hf-hero-night: #0b0f19;
+  --hf-ink-deep: #101828;
+  --hf-slate: #1e2939;
+  --hf-night-chip: #232730;
+  --hf-ink: #000000;
+  --hf-ink-body: #364153;
+  --hf-ink-secondary: #4a5565;
+  --hf-ink-muted: #6a7282;
+  --hf-ink-subtle: #99a1af;
+  --hf-link-blue: #155dfc;
+  --hf-blue-deep: #1447e6;
+  --hf-blue-wash: #e9f2ff;
+  --hf-amber-wash: #fff8e6;
+  --hf-amber: #e17100;
+  --hf-violet-wash: #f6f2ff;
+  --hf-violet: #7f22fe;
+  --hf-success-wash: #d0fae5;
+  --hf-success: #007a55;
+
+  /* Emil Kowalski Motion Tokens */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  background-color: var(--hf-canvas);
+  color: var(--hf-ink);
+  font-family: var(--font-sans), "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code,
+pre,
+kbd,
+.font-mono-repo {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Blueprint subtle background grid matching HF pricing/hub framing */
+.bg-blueprint-grid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, var(--hf-hairline-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hf-hairline-grid) 1px, transparent 1px);
+}
+
+/* Hugging Face Secondary Tool Button subtle white-to-gray fade */
+.btn-hf-secondary {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+  border: 1px solid var(--hf-hairline);
+  color: var(--hf-slate);
+}
+
+/* Hugging Face PRO signature badge gradient (reserved strictly for the tiny HUB pill) */
+.badge-hf-pro {
+  background: linear-gradient(135deg, #fda5d5 0%, #5ee9b5 52%, #ffd230 100%);
+}
+
+/* Tactile button feedback (150ms strong ease-out, never transition: all) */
+.pressable {
+  transition:
+    transform 150ms var(--ease-out-strong),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .repo-card-hover {
+    transition:
+      border-color 160ms var(--ease-out-strong),
+      box-shadow 160ms var(--ease-out-strong),
+      background-color 160ms ease;
+  }
+  .repo-card-hover:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.06);
+    background-color: #fcfcfd;
+  }
+}
+
+/* Magic UI Border Beam subtle animation */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .repo-card-hover,
+  .animate-border-beam {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pressable:active {
+    transform: none !important;
+  }
+}

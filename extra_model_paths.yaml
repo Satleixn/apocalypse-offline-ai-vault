@@ -1,0 +1,77 @@
+# =============================================================================
+# ComfyUI 离线外置模型库挂载配置（零拷贝复用全库共享权重）
+#
+# 使用方法：
+#   1. 将本文件复制到你的 ComfyUI 根目录，并保持文件名为 extra_model_paths.yaml
+#      （Windows 便携包位于 ComfyUI_windows_portable/ComfyUI/extra_model_paths.yaml）
+#   2. 只修改下面 base_path 这一行，指向你存放本地模型的根目录：
+#      - Windows 本地磁盘 / 移动 SSD 示例:  base_path: C:/ai-vault/
+#      - Linux 本地目录 / 外置盘挂载示例:    base_path: /opt/ai-vault/
+#      - macOS 外置 SSD 挂载路径示例:       base_path: /Volumes/AI-Vault/
+#   3. 重启 ComfyUI 并刷新浏览器页面，即可在对应加载器下拉列表中直接选用全部模型。
+# =============================================================================
+
+offline_ai_vault:
+    base_path: /path/to/ai-vault/
+    is_default: true
+
+    # 1. Diffusion / DiT 主模型（Safetensors）
+    diffusion_models: |
+        Comfy-Org-MiniMax-H3/diffusion_models/
+        Comfy-Org-MiniMax-H3-Image/diffusion_models/
+        Wan2.2-ComfyUI/diffusion_models/
+        Image-Masters-ZImage-FLUX2Klein/diffusion_models/
+        Qwen-Image-2.1-Uncensored-Omni-Quantized/
+
+    # 2. UNet / GGUF 量化主模型（配合 ComfyUI-GGUF 插件的 UnetLoaderGGUF 节点使用）
+    unet: |
+        MiniMax-H3-GGUF-Unsloth/
+        MiniMax-H3-GGUF-RealRebel/
+        Comfy-Org-MiniMax-H3-Image/gguf/
+        Qwen-Image-2.1-Uncensored-Omni-Quantized/
+
+    # 3. 共享 Text Encoders / CLIP（跨仓库 SHA-256 同源权重零拷贝共享）
+    text_encoders: |
+        Comfy-Org-MiniMax-H3/text_encoders/
+        Comfy-Org-MiniMax-H3-Image/text_encoders/
+        MiniMax-H3-GGUF-Unsloth/
+        MiniMax-H3-GGUF-RealRebel/
+        Wan2.2-ComfyUI/text_encoders/
+        Qwen-Image-2.1-Base-Companion/text_encoders/
+        Image-Masters-ZImage-FLUX2Klein/text_encoders/
+
+    # 兼容旧版工作流节点（从 clip 目录读取文本编码器）
+    clip: |
+        Comfy-Org-MiniMax-H3/text_encoders/
+        Comfy-Org-MiniMax-H3-Image/text_encoders/
+        Wan2.2-ComfyUI/text_encoders/
+        Qwen-Image-2.1-Base-Companion/text_encoders/
+        Image-Masters-ZImage-FLUX2Klein/text_encoders/
+
+    # 4. 共享 VAE（视频 / 音频 / 图像 VAE 全覆盖）
+    vae: |
+        Comfy-Org-MiniMax-H3/vae/
+        Comfy-Org-MiniMax-H3-Image/vae/
+        Wan2.2-ComfyUI/vae/
+        Qwen-Image-2.1-Base-Companion/vae/
+        Image-Masters-ZImage-FLUX2Klein/vae/
+
+    # 5. 官方加速 Turbo / Distilled LoRA
+    loras: |
+        Comfy-Org-MiniMax-H3/loras/
+        Wan2.2-ComfyUI/loras/
+        Qwen-Image-2.1-Uncensored-Omni-Quantized/
+        Qwen-Image-2.1-Base-Companion/loras/
+        Image-Masters-ZImage-FLUX2Klein/loras/
+
+    # 6. Embeddings（MiniMax-H3 官方视觉特效嵌入）
+    embeddings: |
+        Comfy-Org-MiniMax-H3/embeddings/
+
+    # 7. Model Patches / ControlNet（MiniMax-H3 Fun-ControlNet-Union 2.0）
+    model_patches: |
+        Comfy-Org-MiniMax-H3/model_patches/
+
+    # 8. 音频 / 音乐生成（ACE-Step 1.5）
+    checkpoints: |
+        Ace-Step1.5/
