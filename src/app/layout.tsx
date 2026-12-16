@@ -19,6 +19,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://apocalypse-offline-ai-vault.vercel.app"),
   title: "末日离线 AI 模型索引与部署手册 | Apocalypse Offline AI Vault",
   description:
     "收录 49 款全模态开源 AI 模型与 10 款离线推理工具的官方下载直链及紧凑版中文断网部署指南（纯索引与教程，不含模型文件）。",

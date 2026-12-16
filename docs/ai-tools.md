@@ -48,7 +48,16 @@ order: 1
 - **LM Studio**：打开设置将 `Models Directory` 指向本地模型库目录，即可自动扫描离线 GGUF，内置 `http://127.0.0.1:1234/v1` 接口。
 - **Strata & Basalt（消费级显卡 + 内存混合跑超大 MoE 利器）**：
   - **[Strata (`Niko1221/Strata`)](https://github.com/Niko1221/Strata/releases)**：跨平台（NVIDIA / AMD / Intel / Apple Silicon）一键式本地推理引擎，擅长将 `Qwen4-35B-A3B`、`GLM-5.3-Flash` 等大容量 MoE 专家层分流至系统内存运行。
-  - **[Basalt (`jesdga95/basalt`)](https://github.com/jesdga95/basalt/releases)**（官网 [basaltllm.com](https://basaltllm.com/)）：源自 Strata 生态、专为 **NVIDIA Blackwell 架构（RTX 50 系 `sm_120` / DGX Spark `sm_121` + CUDA 13）** 深度特化的极速推理引擎，支持 `DeepSeek-V4.1-Flash`、`Qwen4-35B-A3B`、`GLM-5.3-Flash`、`Gemma 4` 等大模型并原生暴露 OpenAI / Anthropic 兼容接口。
+  - **[Basalt (`jesdga95/basalt`)](https://github.com/jesdga95/basalt/releases)**（官网 [basaltllm.com](https://basaltllm.com/)）：源自 Strata 生态、专为 **NVIDIA Blackwell 架构（RTX 50 系 `sm_120` / DGX Spark & RTX Spark `sm_121` + R580+ 驱动 + CUDA 13）** 深度特化的极速本地推理引擎，可将超出显存的 MoE 专家层分流至系统内存，支持 `DeepSeek-V4.1-Flash`、`Qwen4-35B-A3B`、`GLM-5.3-Flash`、`Gemma 4` 等并同时暴露内置 Web UI 与 OpenAI / Anthropic 兼容接口：
+    - **断网前置注意**：① Basalt 使用专属 `.basalt` 模型包（如 `NVFP4.basalt`，与普通 `.gguf` 不通用，需在有网时提前归档对应 `.basalt` 包并在解压目录执行一次 `uv sync` 固化 `.venv`）；② Windows 运行时需将 CUDA 13 的 `cublas64_13.dll` 与 `cublasLt64_13.dll` 放入 `PATH` 或 `basalt.exe` 同级目录。
+    - **离线自检与启动**：
+      ```bash
+      # 1. 一行自检驱动、GPU、cuBLAS 与离线 Python 依赖
+      ./bin/basalt doctor          # Windows: .\bin\basalt.exe doctor
+
+      # 2. 编写 basalt_config.json (指定本地 .basalt 模型路径与端口) 后离线启动
+      ./bin/basalt serve --config basalt_config.json
+      ```
 - **Ollama**（无需联网 `ollama pull`）：新建单行文本文件 `Modelfile`，写入 `FROM /path/to/model.gguf`，执行：
   ```bash
   ollama create local-llm -f Modelfile

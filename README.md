@@ -4,6 +4,7 @@
 
 <br />
 
+[![Live Web Hub](https://img.shields.io/badge/Live_Web_Hub-apocalypse--offline--ai--vault.vercel.app-0b0f19?style=flat-square&logo=vercel&logoColor=white)](https://apocalypse-offline-ai-vault.vercel.app/)
 [![Models Indexed](https://img.shields.io/badge/Models_Indexed-49-000000?style=flat-square&logo=huggingface&logoColor=ffd230)](#4-全量-49-款开源模型分类索引总表)
 [![Modalities](https://img.shields.io/badge/Modalities-LLM_%C2%B7_Media_%C2%B7_RAG_%C2%B7_Audio-101828?style=flat-square)](#3-按硬件档位-1-分钟速选模型)
 [![Weights Hosted](https://img.shields.io/badge/Weights_Hosted-0_Bytes_(Index_Only)-007a55?style=flat-square)](#5-合规版权归属与免责声明)
@@ -11,7 +12,7 @@
 
 **面向完全断网（Air-Gapped）与本地私有化场景的开源 AI 模型精选清单与紧凑版中文部署手册**
 
-[1 分钟硬件速选](#3-按硬件档位-1-分钟速选模型) · [49 款模型总表](#4-全量-49-款开源模型分类索引总表) · [离线工具箱](./docs/ai-tools.md) · [通用自量化手册](./docs/quantization-guide.md) · [裸机断网基建清单](./docs/offline-infra-kit.md) · [ComfyUI 零拷贝配置](./extra_model_paths.yaml)
+[🌐 在线交互检索站](https://apocalypse-offline-ai-vault.vercel.app/) · [1 分钟硬件速选](#3-按硬件档位-1-分钟速选模型) · [49 款模型总表](#4-全量-49-款开源模型分类索引总表) · [离线工具箱](./docs/ai-tools.md) · [通用自量化手册](./docs/quantization-guide.md) · [裸机断网基建清单](./docs/offline-infra-kit.md) · [ComfyUI 零拷贝配置](./extra_model_paths.yaml)
 
 </div>
 
