@@ -169,6 +169,8 @@ mkdir -p AI-Tools GLM-5.3-CYBERSECURITY-FP8 DeepSeek-V4.1-Flash-1214-Uncensored 
 
 本仓库同时内置一个直接读取 `models/**/*.md` 与 `docs/*.md` 构建的 **Hugging Face Hub 风格静态模型检索网站**（零独立数据库，修改任意 Markdown 提交后自动同步）：
 
+- **Windows 一键启动**：直接双击根目录 [`start.bat`](./start.bat)（若未安装满足 `>= 20.9.0` 的 Node.js，会自动下载并校验官方便携版至 `.runtime/node/`；依赖与构建产物就绪后直接秒开并弹出浏览器；如需强制重新构建可执行 `start.bat --rebuild`）。
+
 ```bash
 npm install
 npm run build

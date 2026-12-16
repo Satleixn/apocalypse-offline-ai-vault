@@ -21,3 +21,6 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# Local portable runtime downloaded by start.bat
+.runtime/
